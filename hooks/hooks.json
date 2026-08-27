@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "INPUT=$(cat); TOOL=$(echo \"$INPUT\" | jq -r '.toolName // empty'); case \"$TOOL\" in edit|create) ;; *) exit 0 ;; esac; GIT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0; [ -f \"$GIT_ROOT/.pre-commit-config.yaml\" ] || exit 0; cd \"$GIT_ROOT\" && pre-commit run -a; exit 0",
+        "timeoutSec": 120
+      },
+      {
+        "type": "command",
+        "bash": "INPUT=$(cat); TOOL=$(echo \"$INPUT\" | jq -r '.toolName // empty'); case \"$TOOL\" in edit|create) ;; *) exit 0 ;; esac; FILE=$(echo \"$INPUT\" | jq -r '.toolArgs.path // empty' 2>/dev/null); [ -n \"$FILE\" ] || exit 0; case \"$FILE\" in *.tf|*.tfvars|*.tfvars.json) command -v terraform >/dev/null 2>&1 && terraform fmt \"$FILE\" >/dev/null 2>&1 ;; esac; exit 0",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "lspServers": {
+    "terraform": {
+      "command": "terraform-ls",
+      "args": ["serve"],
+      "fileExtensions": { "tf": "terraform", "tfvars": "terraform", "hcl": "terraform" },
+      "initializationOptions": {
+        "indexing": {
+          "ignoreDirectoryNames": [".terraform"]
+        }
+      }
+    },
+    "python": {
+      "command": "pyright-langserver",
+      "args": ["--stdio"],
+      "fileExtensions": {
+        ".py": "python"
+      }
+    }
+  }
+}

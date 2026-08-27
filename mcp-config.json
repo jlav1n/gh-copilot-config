@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "google-cloud-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@google-cloud/gcloud-mcp"
+      ]
+    },
+    "Terraform": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server:0.5.1"
+      ]
+    }
+  }
+}
