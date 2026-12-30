@@ -18,6 +18,9 @@ allowed-tools: Bash, Atlassian-jira_get_transitions, Atlassian-jira_transition_i
 
 ## Commands to Create and Manage Branches
 
+- Before creating a task branch, update the local `main` branch from the remote:
+  `git checkout main && git pull --ff-only origin main`. Create the new branch from
+  that updated `main` so it includes all current merged work.
 - To create a new branch, use our shell alias "gco": `gco -b <branch-name>`
   - there is no need to ask the user to approve new branches
 - To rebase a branch to get the last changes from the main branch, use: `git pull --rebase origin main`

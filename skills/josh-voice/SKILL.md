@@ -20,6 +20,7 @@ Use this guide when writing ADRs, platform standards, operational guidance, IAM/
 ## Style Standards
 
 - **Oxford comma** — always use the serial comma in lists of three or more items (e.g., "dev, cert, and prod," not "dev, cert and prod").
+- **American English** — always use American spelling (e.g., "prioritized," not "prioritised"; "color," not "colour").
 - **Chicago style** — follow The Chicago Manual of Style for punctuation, capitalization, and usage. Key implications:
   - Numerals: spell out numbers one through ten; use numerals for 11 and above.
   - Em dash (—) with no spaces around it for strong breaks; en dash (–) for ranges.

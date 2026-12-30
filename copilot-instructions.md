@@ -1,3 +1,21 @@
+# Tool Selection
+
+- Prefer native Copilot tools for file operations and code discovery:
+  `lsp`, `rg`, `glob`, `view`, and `apply_patch`.
+- Use Bash only when a native tool cannot perform the operation, such as for
+  Git, Terraform, package-manager, or GitLab CLI commands.
+- For GitLab snippets, use authenticated `glab api` requests instead of browser
+  or unauthenticated HTTP access.
+- Batch independent native tool calls whenever possible.
+- When Bash is necessary, prefix the command with `rtk` in repositories that
+  require it.
+- Keep Bash command arguments and search patterns on one physical line unless
+  a multiline command is required. This keeps previously approved command
+  matchers stable and avoids unintentionally changing a search pattern.
+- `grip` is installed for serving Markdown previews in the browser. Reuse it
+  rather than installing another renderer when appropriate. Check its rendering
+  backend first; do not send private documents to external rendering APIs.
+
 # GitHub Copilot CLI Instructions
 
 ## Code Style & Formatting
@@ -23,30 +41,23 @@
 - Preserve existing functionality
 - Update documentation when relevant
 
-<!-- rtk-instructions v2 -->
-# RTK — Token-Optimized CLI
+## Credentials and Access Blockers
 
-**rtk** is a CLI proxy that filters and compresses command outputs, saving 60-90% tokens.
+- Never post a comment, ticket, or document that mentions missing, expired, or unauthorized gcloud/GCP credentials. Ask me to authenticate instead, then rerun the work and post only the verified results.
 
-## Rule
+## Confluence Pages
 
-Always prefix shell commands with `rtk`:
+- When creating or updating a Confluence page, set the page layout to **wide**.
 
-```bash
-# Instead of:              Use:
-git status                 rtk git status
-git log -10                rtk git log -10
-cargo test                 rtk cargo test
-docker ps                  rtk docker ps
-kubectl get pods           rtk kubectl pods
-```
+## GCP Change Review for Merge Requests
 
-## Meta commands (use directly)
 
-```bash
-rtk gain              # Token savings dashboard
-rtk gain --history    # Per-command savings history
-rtk discover          # Find missed rtk opportunities
-rtk proxy <cmd>       # Run raw (no filtering) but track usage
-```
-<!-- /rtk-instructions -->
+## Git History
+- When an implementation approach changes mid-stream on a branch, squash superseded commits before updating the remote branch or merge request.
+- Keep separate commits only when they represent distinct, independently reviewable work, such as deliberate reordering, whitespace-only changes, or large separate changes.
+
+## Scratch Files
+- Do not write temporary files (MR descriptions, drafts, intermediate output) to `/tmp`; it is outside the allowed paths.
+- Use `$(git rev-parse --git-dir)/copilot-tmp/` instead. It is inside the repository, is never tracked, and needs no `.gitignore` entry. Create the directory if needed.
+- For long MR descriptions, write the body there with the `create` tool, then pass it with `glab api -X PUT projects/:id/merge_requests/<iid> -F description=@<file>` (or `glab mr create --description "$(cat <file>)"`). This avoids shell quoting problems with backticks.
+- Delete the scratch files when done.

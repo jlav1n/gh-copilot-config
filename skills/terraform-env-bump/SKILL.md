@@ -58,7 +58,10 @@ Changes in `modules/` do **not** automatically apply to cert or prod. Promotion 
 
 3. We need to collect a list of Jira tickets from each Git commit included in the promotion. For each commit, extract the Jira ticket key (e.g., `JIRA-1992`) and include it in the MR description under a "Related Jira Tickets" section. If the commit description does not include a Jira ticket key, you should check that commit's entire commit message for any references to Jira tickets and include those as well. When creating the Git branch, it would be helpful to include these Jira ticket keys in the branch name, separated by slashes (e.g., `JIRA-1992/JIRA-1193/feature-description`) to make it easier to track which commits are being promoted (as long as we can fit them in a reasonable branch name length; if not then shorten accordingly).
 
-   Use the following MR description format and copy it to the user's clipboard with `pbcopy`:
+   Use the following MR description format. Generate a conventional commit-style
+   MR title that includes the associated Jira ticket key. Supply the complete
+   generated description directly to `glab mr create`; do not leave MR creation
+   to the browser form.
 
    ```markdown
    ## Summary
@@ -102,7 +105,21 @@ Changes in `modules/` do **not** automatically apply to cert or prod. Promotion 
 
 > ⚠️ Never bump cert and prod in the same MR.
 
-When creating the Merge Requests, extract the MR creation URL from the `git push` output (the line starting with `remote:` that contains `merge_requests/new`) and open it in the browser with `open "<url>"`.
+When creating a Merge Request, push the promotion branch, then create the MR
+noninteractively with `glab`. Provide the generated title and complete
+description explicitly so `glab` does not open an editor or browser form:
+
+```sh
+git push -u origin HEAD
+glab mr create --target-branch main --title "$title" --description "$description"
+```
+
+Write the generated description to `$(git rev-parse --git-dir)/copilot-tmp/mr.md` (not `/tmp`) and pass it with `--description "$(cat <file>)"`; delete it afterward.
+
+Extract the MR URL from the `glab mr create` output and open the resulting MR
+with `glab mr view <iid> --web`. Do not use `glab mr create --web` or rely on
+the URL emitted by `git push`. Copying the generated description to the
+clipboard with `pbcopy` is optional, not a substitute for creating the MR.
 
 ## 📋 Promotion Checklist
 

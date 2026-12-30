@@ -53,6 +53,8 @@ Before creating the merge request, generate a formatted MR title and description
    The `title` and `description` variables must contain the generated content from steps one through three. Do not pass `--web` or `--fill`; providing the title and description prevents the CLI from opening an interactive editor or web form.
 5. Extract the merge request URL from the `glab mr create` output and open it in the browser with `open "<url>"`.
 
+   Use the repo's git directory for scratch files, not `/tmp`. Write the MR body to `$(git rev-parse --git-dir)/copilot-tmp/mr.md` with the `create` tool; this path is inside the repository, is never tracked, and needs no permission prompt. Run `mkdir -p "$(git rev-parse --git-dir)/copilot-tmp"` first if the directory is missing. Do not ask the user before writing this file. Use this for every MR description, not only long or backtick-heavy ones. Then use `--description "$(cat <file>)"` or, when updating, `glab api -X PUT projects/:id/merge_requests/<iid> -F description=@<file>`. `glab mr update --description` rejects backticks and `$(...)`. Never pass an empty command substitution; it blanks the description. Delete the file afterward.
+
 ### For environment promotion MRs (cert/prod module bumps)
 
 When creating a promotion MR, the `## Changes` section must include the output of:
